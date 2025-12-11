@@ -168,9 +168,45 @@ price_data, failed = data_fetcher.fetch_data(
 ## Troubleshooting
 
 ### "Failed to fetch data for: [ticker]"
-- Check that the ticker symbol is correct
-- Verify the ticker has sufficient historical data for your selected period
-- Try a different data source if Yahoo Finance is unavailable
+
+This is the most common issue. Here's how to diagnose and fix it:
+
+**1. Test the data fetcher:**
+```bash
+python test_data_fetch.py
+```
+This will test multiple tickers and show you exactly what's failing.
+
+**2. Check ticker format:**
+- US stocks: Use plain ticker (e.g., `AAPL`, `MSFT`, `GOOGL`)
+- UK stocks: Add `.L` suffix (e.g., `BARC.L`, `HSBA.L`, `BP.L`)
+- Other exchanges: Check Yahoo Finance for correct suffix
+
+**3. Network/Firewall Issues:**
+
+If deployed on a cloud platform and getting "Failed to fetch" for all tickers:
+- Your platform may be blocking Yahoo Finance API
+- Try these platforms known to work: **Render**, **Railway**, **Fly.io**
+- Avoid: Some shared hosting platforms block external API calls
+
+**4. Deployment-specific fixes:**
+
+**Render/Railway/Fly.io:**
+- Should work out of the box
+- If failing, check platform status and retry
+
+**Heroku:**
+- May have network restrictions on free tier
+- Try upgrading to paid tier or use Render instead
+
+**PythonAnywhere:**
+- Free tier restricts external API calls
+- Upgrade to paid account or use Render
+
+**5. Yahoo Finance Temporarily Down:**
+- The app tries 3 different Yahoo Finance endpoints
+- If all fail, wait 10-15 minutes and retry
+- Check https://finance.yahoo.com in your browser
 
 ### Slow Performance
 - Reduce the number of allocations by increasing granularity
@@ -182,6 +218,14 @@ Ensure all dependencies are installed:
 ```bash
 pip install -r requirements.txt --upgrade
 ```
+
+### Testing Locally
+Run locally to verify everything works:
+```bash
+python test_data_fetch.py  # Test data fetching
+python app.py              # Run the app locally
+```
+If it works locally but not in deployment, it's a platform network issue.
 
 ## License
 

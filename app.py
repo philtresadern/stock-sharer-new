@@ -247,18 +247,37 @@ def calculate_allocations(n_clicks, ticker1, ticker2, ticker3, time_period,
             end = end.strftime("%Y-%m-%d")
 
         # Fetch data
-        price_data, failed = data_fetcher.fetch_data(
-            tickers,
-            start_date=start,
-            end_date=end,
-            interval='1wk'
-        )
+        try:
+            price_data, failed = data_fetcher.fetch_data(
+                tickers,
+                start_date=start,
+                end_date=end,
+                interval='1wk'
+            )
 
-        if failed:
-            return None, f"Failed to fetch data for: {', '.join(failed)}", True
+            if failed:
+                error_msg = (
+                    f"Failed to fetch data for: {', '.join(failed)}. "
+                    f"Please check:\n"
+                    f"1. Ticker symbols are correct (e.g., AAPL for Apple)\n"
+                    f"2. Tickers have data for the selected time period\n"
+                    f"3. For UK stocks, use the format: TICKER.L (e.g., BARC.L for Barclays)"
+                )
+                return None, error_msg, True
 
-        if price_data.empty:
-            return None, "No data available for the selected period.", True
+            if price_data.empty:
+                return None, "No data available for the selected period. Try a different date range or different tickers.", True
+
+        except Exception as fetch_error:
+            error_msg = (
+                f"Error fetching stock data: {str(fetch_error)}\n\n"
+                f"This could be due to:\n"
+                f"1. Network connectivity issues\n"
+                f"2. Yahoo Finance API temporarily unavailable\n"
+                f"3. Invalid ticker symbols\n\n"
+                f"Please try again in a few moments or check your ticker symbols."
+            )
+            return None, error_msg, True
 
         # Generate allocations
         allocations = allocation_generator.generate_allocations(

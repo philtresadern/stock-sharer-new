@@ -64,7 +64,7 @@ class DataFetcher:
         interval: str = '1wk'
     ) -> pd.DataFrame:
         """
-        Fetch data from Yahoo Finance using direct API.
+        Fetch data from Yahoo Finance using direct API with multiple fallbacks.
 
         Args:
             ticker: Ticker symbol
@@ -79,7 +79,8 @@ class DataFetcher:
         if start_date:
             period1 = int(datetime.strptime(start_date, "%Y-%m-%d").timestamp())
         else:
-            period1 = 0  # Epoch start for maximum history
+            # Default to 10 years ago if not specified
+            period1 = int((datetime.now() - timedelta(days=365*10)).timestamp())
 
         if end_date:
             period2 = int(datetime.strptime(end_date, "%Y-%m-%d").timestamp())
@@ -94,25 +95,119 @@ class DataFetcher:
         }
         yf_interval = interval_map.get(interval, '1wk')
 
-        # Build URL
+        # Try multiple methods
+        methods = [
+            self._fetch_via_download_api,
+            self._fetch_via_chart_api,
+            self._fetch_via_pandas_datareader
+        ]
+
+        last_error = None
+        for method in methods:
+            try:
+                return method(ticker, period1, period2, yf_interval)
+            except Exception as e:
+                last_error = e
+                continue
+
+        # If all methods failed, raise the last error
+        raise last_error if last_error else ValueError(f"Could not fetch data for {ticker}")
+
+    def _fetch_via_download_api(
+        self,
+        ticker: str,
+        period1: int,
+        period2: int,
+        interval: str
+    ) -> pd.DataFrame:
+        """Fetch data using Yahoo Finance download API."""
         url = (
             f"https://query1.finance.yahoo.com/v7/finance/download/{ticker}"
-            f"?period1={period1}&period2={period2}&interval={yf_interval}"
+            f"?period1={period1}&period2={period2}&interval={interval}"
             f"&events=history&includeAdjustedClose=true"
         )
 
-        # Fetch data
-        response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-US,en;q=0.5',
+            'Accept-Encoding': 'gzip, deflate',
+            'Connection': 'keep-alive',
+        }
+
+        response = requests.get(url, headers=headers, timeout=10)
         response.raise_for_status()
 
-        # Parse CSV response
         df = pd.read_csv(StringIO(response.text), parse_dates=['Date'], index_col='Date')
 
-        # Return only Close column
         if 'Close' in df.columns:
             return df[['Close']]
         else:
             raise ValueError("No Close price data available")
+
+    def _fetch_via_chart_api(
+        self,
+        ticker: str,
+        period1: int,
+        period2: int,
+        interval: str
+    ) -> pd.DataFrame:
+        """Fetch data using Yahoo Finance chart API (alternative endpoint)."""
+        url = f"https://query2.finance.yahoo.com/v8/finance/chart/{ticker}"
+
+        params = {
+            'period1': period1,
+            'period2': period2,
+            'interval': interval,
+            'events': 'history'
+        }
+
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        }
+
+        response = requests.get(url, params=params, headers=headers, timeout=10)
+        response.raise_for_status()
+
+        data = response.json()
+
+        if 'chart' in data and 'result' in data['chart'] and data['chart']['result']:
+            result = data['chart']['result'][0]
+            timestamps = result['timestamp']
+            closes = result['indicators']['quote'][0]['close']
+
+            dates = [datetime.fromtimestamp(ts) for ts in timestamps]
+            df = pd.DataFrame({'Close': closes}, index=dates)
+            df.index.name = 'Date'
+
+            return df
+        else:
+            raise ValueError("No data in chart API response")
+
+    def _fetch_via_pandas_datareader(
+        self,
+        ticker: str,
+        period1: int,
+        period2: int,
+        interval: str
+    ) -> pd.DataFrame:
+        """Fetch data using pandas_datareader as fallback."""
+        try:
+            import pandas_datareader as pdr
+
+            start = datetime.fromtimestamp(period1)
+            end = datetime.fromtimestamp(period2)
+
+            df = pdr.get_data_yahoo(ticker, start=start, end=end)
+
+            if 'Close' in df.columns:
+                return df[['Close']]
+            elif 'Adj Close' in df.columns:
+                return df[['Adj Close']].rename(columns={'Adj Close': 'Close'})
+            else:
+                raise ValueError("No Close price data available")
+        except ImportError:
+            raise ValueError("pandas_datareader not available")
 
     def fetch_data(
         self,
