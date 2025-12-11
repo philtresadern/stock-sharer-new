@@ -18,7 +18,7 @@ An online Python application that simulates portfolio performance by computing r
 #### Application Type
 **Question:** What type of web application do you prefer?
 - [ ] Simple web form (Flask/FastAPI + HTML/CSS/JS)
-- [ ] Interactive dashboard (Streamlit/Dash)
+- [X] Interactive dashboard (Streamlit/Dash)
 - [ ] Full-stack SPA (React/Vue frontend + FastAPI backend)
 - [ ] Other: _______________
 
@@ -31,7 +31,7 @@ Interactive dashboard
 **Question:** How many random allocations should be generated?
 - [ ] Fixed number (specify): _______________
 - [ ] User-configurable (with min/max limits)
-- [ ] Based on granularity (e.g., 5% increments = 231 combinations)
+- [X] Based on granularity (e.g., 5% increments = 231 combinations)
 
 **Your Answer:**
 based on granularity
@@ -40,7 +40,7 @@ based on granularity
 
 #### Allocation Constraints
 **Question:** What constraints on allocations?
-- [ ] Any random split (including 0% in some assets)
+- [X] Any random split (including 0% in some assets)
 - [ ] Minimum allocation per asset (e.g., each must be ≥5%)
 - [ ] Maximum allocation per asset (e.g., no more than 80% in one)
 - [ ] Equal-weight as baseline included: Yes / No
@@ -53,7 +53,7 @@ any random split
 #### Return Metrics
 **Question:** Which return metrics should be calculated?
 - [ ] Total return (%)
-- [ ] Annualized return (%)
+- [X] Annualized return (%)
 - [ ] Volatility (standard deviation)
 - [ ] Sharpe ratio
 - [ ] Maximum drawdown
@@ -67,8 +67,8 @@ annualized return
 
 #### Timeframe Options
 **Question:** What timeframe options for users?
-- [ ] Predefined periods (1Y, 3Y, 5Y, 10Y, Max)
-- [ ] Custom date range picker
+- [X] Predefined periods (1Y, 3Y, 5Y, 10Y, Max)
+- [X] Custom date range picker
 - [ ] Both predefined and custom
 - [ ] Rolling periods (e.g., all 5-year windows)
 
@@ -80,7 +80,7 @@ predefined and custom. I would also like to sample many time periods to get the 
 #### Data Frequency
 **Question:** What frequency for price data?
 - [ ] Daily (most accurate, slower to process)
-- [ ] Weekly (balanced)
+- [X] Weekly (balanced)
 - [ ] Monthly (faster, less granular)
 - [ ] User-selectable
 
@@ -93,7 +93,7 @@ weekly
 **Question:** Should allocations be rebalanced during the period?
 - [ ] Buy-and-hold (no rebalancing)
 - [ ] Periodic rebalancing (monthly/quarterly/annually)
-- [ ] User-selectable rebalancing frequency
+- [X] User-selectable rebalancing frequency
 - [ ] Threshold-based rebalancing (when drift > X%)
 
 **Your Answer:**
@@ -105,7 +105,7 @@ user-selectable
 
 ### Data Source
 **Question:** Which data source for stock prices?
-- [ ] Yahoo Finance (free, via yfinance library)
+- [X] Yahoo Finance (free, via yfinance library)
 - [ ] Alpha Vantage (API key required, free tier available)
 - [ ] IEX Cloud (API key required, paid)
 - [ ] Polygon.io (API key required, paid)
@@ -115,7 +115,7 @@ user-selectable
 yahoo finance
 
 **Question:** Should data be cached to reduce API calls?
-- [ ] Yes, cache for X hours/days: _______________
+- [X] Yes, cache for X hours/days: 1 hour
 - [ ] No, always fetch fresh data
 
 **Your Answer:**
@@ -126,7 +126,7 @@ yes
 ### Web Framework
 **Question:** Preferred Python web framework?
 - [ ] Streamlit (fastest prototyping, limited customization)
-- [ ] Dash/Plotly (interactive dashboards, good for data apps)
+- [X] Dash/Plotly (interactive dashboards, good for data apps)
 - [ ] Flask (lightweight, full control)
 - [ ] FastAPI (modern, fast, API-first)
 - [ ] Django (full-featured, might be overkill)
@@ -138,12 +138,12 @@ dash/plotly
 
 ### Output Visualization
 **Question:** How should results be displayed?
-- [ ] Table of all allocations with metrics
+- [X] Table of all allocations with metrics
 - [ ] Efficient frontier chart (return vs. risk)
 - [ ] Bar chart comparing allocations
 - [ ] Interactive 3D plot (allocation vs. metrics)
 - [ ] Top N allocations only
-- [ ] Export to CSV/Excel
+- [X] Export to CSV/Excel
 
 **Your Answer:**
 table of all allocations with option to export to csv
@@ -152,7 +152,7 @@ table of all allocations with option to export to csv
 
 ### Performance Considerations
 **Question:** Expected usage patterns?
-- [ ] Personal use (1-10 users)
+- [X] Personal use (1-10 users)
 - [ ] Small team (10-100 users)
 - [ ] Public website (100+ concurrent users)
 
@@ -160,7 +160,7 @@ table of all allocations with option to export to csv
 personal use
 
 **Question:** Should calculations run asynchronously?
-- [ ] Yes, show loading indicator during computation
+- [X] Yes, show loading indicator during computation
 - [ ] No, blocking is acceptable
 - [ ] Depends on framework choice
 
@@ -179,10 +179,10 @@ yes
 
 ### Output Display
 **Question:** What information should be prominently displayed?
-- [ ] Best allocation (highest return)
+- [X] Best allocation (highest return)
 - [ ] Lowest risk allocation
 - [ ] Best risk-adjusted return (Sharpe ratio)
-- [ ] Equal-weight benchmark
+- [X] Equal-weight benchmark
 - [ ] All allocations ranked by: _______________
 
 **Your Answer:**
@@ -192,10 +192,10 @@ best allocation and equal weight benchmark
 
 ### Error Handling
 **Question:** How should errors be handled?
-- Invalid ticker symbols: _______________
-- Insufficient historical data: _______________
-- API failures/rate limits: _______________
-- Mismatched date ranges: _______________
+- Invalid ticker symbols: Message Box
+- Insufficient historical data: Message Box
+- API failures/rate limits: Message Box
+- Mismatched date ranges: Message Box
 
 **Your Answer:**
 Display the error in a banner at the top of the page
@@ -205,12 +205,12 @@ Display the error in a banner at the top of the page
 ## Advanced Features (Future Enhancements)
 
 **Question:** Which features are important for future versions?
-- [ ] Support for 4+ assets
+- [X] Support for 4+ assets
 - [ ] Include transaction costs/fees
 - [ ] Tax considerations (tax-loss harvesting)
 - [ ] Dollar-cost averaging simulation
 - [ ] Compare with benchmark indices (S&P 500)
-- [ ] Save/share simulation results
+- [X] Save/share simulation results
 - [ ] Historical backtesting with walk-forward analysis
 - [ ] Monte Carlo simulation for future projections
 - [ ] Dividend reinvestment options
@@ -270,7 +270,7 @@ Save/share simulation results
 ### Deployment
 **Question:** Where will this be hosted?
 - [ ] Local development only
-- [ ] Heroku (easy, free tier available)
+- [X] Heroku (easy, free tier available)
 - [ ] AWS (EC2/Lambda/Elastic Beanstalk)
 - [ ] Google Cloud Platform (App Engine/Cloud Run)
 - [ ] Azure
@@ -286,7 +286,7 @@ heroku
 ## Security Considerations
 
 **Question:** Are there security concerns?
-- [ ] No authentication needed (public tool)
+- [X] No authentication needed (public tool)
 - [ ] Basic password protection
 - [ ] User accounts with saved simulations
 - [ ] API rate limiting to prevent abuse
@@ -300,7 +300,7 @@ no authentication required
 
 **Question:** Will any user data be stored?
 - [ ] No data persistence
-- [ ] Session-based storage only
+- [X] Session-based storage only
 - [ ] Database for saved simulations
 - [ ] Anonymous usage analytics
 
@@ -329,7 +329,7 @@ session-based storage only
 ## Success Metrics
 
 **Question:** How will you measure success?
-- [ ] Accurate return calculations
+- [X] Accurate return calculations
 - [ ] Response time < X seconds: _______________
 - [ ] User satisfaction
 - [ ] Number of simulations run
@@ -343,9 +343,9 @@ accurate return calculations
 ## Project Timeline
 
 **Question:** What is your target timeline?
-- MVP completion date: _______________
-- Full feature set completion: _______________
-- Available time per week: _______________ hours
+- MVP completion date: by the end of today
+- Full feature set completion: by the weekend
+- Available time per week: 4 hours
 
 **Your Answer:**
 MVP by the end of the day. Full features by the weekend.
