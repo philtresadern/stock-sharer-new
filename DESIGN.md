@@ -23,7 +23,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Other: _______________
 
 **Your Answer:**
-
+Interactive dashboard
 
 ---
 
@@ -34,7 +34,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Based on granularity (e.g., 5% increments = 231 combinations)
 
 **Your Answer:**
-
+based on granularity
 
 ---
 
@@ -46,7 +46,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Equal-weight as baseline included: Yes / No
 
 **Your Answer:**
-
+any random split
 
 ---
 
@@ -61,7 +61,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Other: _______________
 
 **Your Answer:**
-
+annualized return
 
 ---
 
@@ -73,7 +73,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Rolling periods (e.g., all 5-year windows)
 
 **Your Answer:**
-
+predefined and custom. I would also like to sample many time periods to get the distribution of returns.
 
 ---
 
@@ -85,7 +85,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] User-selectable
 
 **Your Answer:**
-
+weekly
 
 ---
 
@@ -97,7 +97,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Threshold-based rebalancing (when drift > X%)
 
 **Your Answer:**
-
+user-selectable
 
 ---
 
@@ -112,14 +112,14 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Other: _______________
 
 **Your Answer:**
-
+yahoo finance
 
 **Question:** Should data be cached to reduce API calls?
 - [ ] Yes, cache for X hours/days: _______________
 - [ ] No, always fetch fresh data
 
 **Your Answer:**
-
+yes
 
 ---
 
@@ -132,7 +132,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Django (full-featured, might be overkill)
 
 **Your Answer:**
-
+dash/plotly
 
 ---
 
@@ -146,7 +146,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Export to CSV/Excel
 
 **Your Answer:**
-
+table of all allocations with option to export to csv
 
 ---
 
@@ -157,7 +157,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Public website (100+ concurrent users)
 
 **Your Answer:**
-
+personal use
 
 **Question:** Should calculations run asynchronously?
 - [ ] Yes, show loading indicator during computation
@@ -165,7 +165,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Depends on framework choice
 
 **Your Answer:**
-
+yes
 
 ---
 
@@ -186,7 +186,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] All allocations ranked by: _______________
 
 **Your Answer:**
-
+best allocation and equal weight benchmark
 
 ---
 
@@ -198,7 +198,7 @@ An online Python application that simulates portfolio performance by computing r
 - Mismatched date ranges: _______________
 
 **Your Answer:**
-
+Display the error in a banner at the top of the page
 
 ---
 
@@ -216,7 +216,8 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Dividend reinvestment options
 
 **Your Answer:**
-
+Support for 4+ assets
+Save/share simulation results
 
 ---
 
@@ -278,7 +279,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Other: _______________
 
 **Your Answer:**
-
+heroku
 
 ---
 
@@ -291,7 +292,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] API rate limiting to prevent abuse
 
 **Your Answer:**
-
+no authentication required
 
 ---
 
@@ -304,7 +305,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Anonymous usage analytics
 
 **Your Answer:**
-
+session-based storage only
 
 ---
 
@@ -335,7 +336,7 @@ An online Python application that simulates portfolio performance by computing r
 - [ ] Other: _______________
 
 **Your Answer:**
-
+accurate return calculations
 
 ---
 
@@ -347,7 +348,7 @@ An online Python application that simulates portfolio performance by computing r
 - Available time per week: _______________ hours
 
 **Your Answer:**
-
+MVP by the end of the day. Full features by the weekend.
 
 ---
 
@@ -355,27 +356,35 @@ An online Python application that simulates portfolio performance by computing r
 
 1. **Asset Types:** Should the tool support only stocks, or also ETFs, mutual funds, bonds, crypto?
    - **Answer:**
+   stocks, etfs, mutual funds and bonds only
 
 2. **Dividends:** Should dividend payments be included in return calculations?
    - **Answer:**
+   no
 
 3. **Currency:** Support for international stocks in different currencies?
    - **Answer:**
+   GBP
 
 4. **Benchmark Comparison:** Should results compare against a benchmark (e.g., S&P 500)?
    - **Answer:**
+   no
 
 5. **Risk-Free Rate:** For Sharpe ratio calculation, what risk-free rate to use?
    - **Answer:**
+   not applicable
 
 6. **Mobile Responsiveness:** Should the UI work well on mobile devices?
    - **Answer:**
+   not applicable
 
 7. **API Keys:** Are you comfortable managing API keys if required by data source?
    - **Answer:**
+   yes
 
 8. **Cost Budget:** Any budget constraints for paid APIs or hosting?
    - **Answer:**
+   use free tiers only
 
 ---
 
